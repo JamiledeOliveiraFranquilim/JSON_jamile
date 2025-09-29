@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tema</title>
+<style>
+     body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: white;
+        color: black;
+        transition: background 0.3s, color 0.3s;
+        text-align: center;
+    }
+    body.dark-mode { background-color: #0d023a; color: #f0f0f0; }
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: linear-gradient(90deg, #6a1b9a, #ab47bc);
+        padding: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        color: white;
+    }
+    header h1 { margin: 0 0 10px 0; }
+
+    nav ul { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+    nav ul li a { text-decoration: none; color: white; font-weight: bold; padding: 8px 15px; border-radius: 5px; transition: background 0.3s; }
+    nav ul li a:hover { background-color: rgba(255,255,255,0.3); }
+
+    #btn-tema { margin-top: 10px; padding: 8px 16px; border: none; border-radius: 5px; background-color: #f8f8f8; color: #6a1b9a; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+    #btn-tema:hover { background-color: #e1bee7; }
+
+    main { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+
+    ul { list-style-type: none; padding: 0; }
+    li {
+        margin: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    li:hover { background-color: #f0f0f0; }
+    body.dark-mode li:hover { background-color: rgba(255,255,255,0.1); }
+
+    button { padding: 5px 10px; cursor: pointer; border: none; border-radius: 5px; background-color: #6a1b9a; color: white; transition: background 0.3s; }
+    button:hover { background-color: #ab47bc; }
+
+    h2 { margin: 20px 0; }
+
+    button {
+        background-color: #8A2BE2;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+        background-color: #6A1FBF;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    button:active {
+        transform: translateY(1px);
+        box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Seja bem-vindo ao SuperJóias</h1>
+    <nav>
+        <ul>
+            <li><a href="tema.html">Tema</a></li>
+            <li><a href="carrinho.html">Carrinho</a></li>
+            <li><a href="formulario.html">Contato</a></li>
+        </ul>
+    </nav>
+</header>
+
+<h2>Escolha o tema que deseja utilizar:</h2>
+
+<button onclick="setTema('light')">Tema Claro</button>
+<button onclick="setTema('dark')">Tema Escuro</button>
+
+<script>
+    const body = document.body;
+    const temaSalvo = localStorage.getItem('tema');
+    if (temaSalvo === 'dark') body.classList.add('dark-mode');
+
+    function setTema(tema) {
+        if (tema === 'dark') {
+            body.classList.add('dark-mode');
+            localStorage.setItem('tema', 'dark');
+        } else {
+            body.classList.remove('dark-mode');
+            localStorage.setItem('tema', 'light');
+        }
+    }
+
+
+    function toggleDarkMode() {
+        body.classList.toggle('dark-mode');
+        localStorage.setItem('tema', body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    // Formulário e armazenamento
+    const form = document.getElementById('contato-form');
+    const nome = document.getElementById('nome');
+    const email = document.getElementById('email');
+    const mensagem = document.getElementById('mensagem');
+    const saida = document.getElementById('saida');
+
+    function mostrarDados(dados) {
+        if (!dados) {
+            saida.textContent = 'Nenhum dado salvo.';
+            return;
+        }
+        const obj = JSON.parse(dados);
+        saida.textContent = `Nome: ${obj.nome}\nEmail: ${obj.email}\nMensagem: ${obj.mensagem}`;
+    }
+
+    // Carregar dados do sessionStorage
+    mostrarDados(sessionStorage.getItem('contato'));
+
+    // Salvar no localStorage enquanto digita
+    [nome, email, mensagem].forEach(input => input.addEventListener('input', () => {
+        localStorage.setItem('contato', JSON.stringify({
+            nome: nome.value,
+            email: email.value,
+            mensagem: mensagem.value
+        }));
+    }));
+
+    // Enviar formulário
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const dados = { nome: nome.value, email: email.value, mensagem: mensagem.value };
+        sessionStorage.setItem('contato', JSON.stringify(dados));
+        mostrarDados(sessionStorage.getItem('contato'));
+        alert('Dados enviados e salvos em sessionStorage!');
+        localStorage.removeItem('contato');
+        form.reset();
+    });
+
+    // Listener único para detectar alterações em localStorage entre abas
+    window.addEventListener('storage', (event) => {
+        let mensagemAlerta = '';
+
+        // Tema
+        if (event.key === 'tema') {
+            if (event.newValue === 'dark') {
+                body.classList.add('dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+            }
+            mensagemAlerta += 'O tema foi alterado em outra aba.\n';
+        }
+
+        // Formulário
+        if (event.key === 'contato') {
+            if (event.newValue) {
+                const obj = JSON.parse(event.newValue);
+                nome.value = obj.nome || '';
+                email.value = obj.email || '';
+                mensagem.value = obj.mensagem || '';
+                saida.textContent = `Nome: ${obj.nome}\nEmail: ${obj.email}\nMensagem: ${obj.mensagem}`;
+            } else {
+                nome.value = '';
+                email.value = '';
+                mensagem.value = '';
+                saida.textContent = 'Nenhum dado salvo.';
+            }
+            mensagemAlerta += 'O formulário foi alterado em outra aba.\n';
+        }
+
+        if (mensagemAlerta) {
+            alert(mensagemAlerta);
+        }
+    });
+</script>
+
+</body>
+</html>

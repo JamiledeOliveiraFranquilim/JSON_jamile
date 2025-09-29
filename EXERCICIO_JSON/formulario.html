@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Contato</title>
+<style>
+     body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: white;
+        color: black;
+        transition: background 0.3s, color 0.3s;
+        text-align: center;
+        justify-content: flex-start;
+    }
+    body.dark-mode { background-color: #0d023a; color: #f0f0f0; }
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: linear-gradient(90deg, #6a1b9a, #ab47bc);
+        padding: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        color: white;
+    }
+    header h1 { margin: 0 0 10px 0; }
+
+    nav ul { list-style: none; display: flex; gap: 20px; padding: 0; margin: 0; }
+    nav ul li a { text-decoration: none; color: white; font-weight: bold; padding: 8px 15px; border-radius: 5px; transition: background 0.3s; }
+    nav ul li a:hover { background-color: rgba(255,255,255,0.3); }
+
+    #btn-tema { margin-top: 10px; padding: 8px 16px; border: none; border-radius: 5px; background-color: #f8f8f8; color: #6a1b9a; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+    #btn-tema:hover { background-color: #e1bee7; }
+
+    main { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+
+    ul { list-style-type: none; padding: 0; }
+    li {
+        margin: 10px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+    li:hover { background-color: #f0f0f0; }
+    body.dark-mode li:hover { background-color: rgba(255,255,255,0.1); }
+
+    #btn-tema button { padding: 5px 10px; cursor: pointer; border: none; border-radius: 5px; background-color: #6a1b9a; color: white; transition: background 0.3s; }
+    button:hover { background-color: #ab47bc; }
+
+    form {
+        max-width: 500px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+        border-radius: 10px;
+        background-color: #f9f9f9;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: background 0.3s;
+    }
+
+    body.dark-mode form {
+        background-color: #2b2b70;
+    }
+
+    input, textarea {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        width: 100%;
+        box-sizing: border-box;
+        transition: border 0.3s, background 0.3s;
+    }
+
+    body.dark-mode input, 
+    body.dark-mode textarea {
+        background-color: #0d023a;
+        border: 1px solid #5555aa;
+        color: white;
+    }
+
+    button[type="submit"] {
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        background-color: #6a1b9a;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #ab47bc;
+    }
+    main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centraliza verticalmente se o main ocupar toda a altura */
+    min-height: calc(100vh - 100px); /* Ajusta para ocupar a tela inteira menos o header */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+    #dados-salvos {
+        max-width: 500px;
+        width: 100%;
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 10px;
+        background-color: #f0f0f0;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        transition: background 0.3s;
+    }
+
+    body.dark-mode #dados-salvos {
+        background-color: #2b2b70;
+        color: white;
+    }
+
+    pre {
+        margin: 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Seja bem-vindo ao SuperJóias</h1>
+    <nav>
+        <ul>
+            <li><a href="tema.html">Tema</a></li>
+            <li><a href="carrinho.html">Carrinho</a></li>
+            <li><a href="formulario.html">Contato</a></li>
+        </ul>
+    </nav>
+    <button id="btn-tema" onclick="toggleDarkMode()">Alternar Tema</button>
+</header>
+
+<main>
+    <form id="contato-form">
+        <input type="text" id="nome" placeholder="Nome" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <textarea id="mensagem" placeholder="Mensagem" rows="5" required></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <div id="dados-salvos">
+        <h2>Dados Salvos:</h2>
+        <pre id="saida">Nenhum dado salvo.</pre>
+    </div>
+</main>
+<script>
+    // Tema escuro/claro
+    const body = document.body;
+    const temaSalvo = localStorage.getItem('tema');
+    if (temaSalvo === 'dark') body.classList.add('dark-mode');
+
+    function toggleDarkMode() {
+        body.classList.toggle('dark-mode');
+        localStorage.setItem('tema', body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    const form = document.getElementById('contato-form');
+    const nome = document.getElementById('nome');
+    const email = document.getElementById('email');
+    const mensagem = document.getElementById('mensagem');
+    const saida = document.getElementById('saida');
+
+    // Função para mostrar todos os dados salvos
+    function mostrarTodosDados() {
+        const todosDados = JSON.parse(localStorage.getItem('contatos') || '[]');
+        if (todosDados.length === 0) {
+            saida.textContent = 'Nenhum dado salvo.';
+            return;
+        }
+        saida.textContent = todosDados.map((obj, i) => 
+            `${i + 1}. Nome: ${obj.nome}\n   Email: ${obj.email}\n   Mensagem: ${obj.mensagem}`
+        ).join('\n\n');
+    }
+
+    // Carregar dados ao abrir a página
+    mostrarTodosDados();
+
+    // Salvar cada envio como novo registro
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const dados = { nome: nome.value, email: email.value, mensagem: mensagem.value };
+
+        // Recupera array existente ou cria novo
+        const todosDados = JSON.parse(localStorage.getItem('contatos') || '[]');
+        todosDados.push(dados);
+        localStorage.setItem('contatos', JSON.stringify(todosDados));
+
+        mostrarTodosDados();
+        alert('Dados enviados e salvos!');
+        form.reset();
+    });
+
+    // Detectar alterações em outra aba
+    window.addEventListener('storage', (event) => {
+        if (event.key === 'tema') {
+            if (event.newValue === 'dark') body.classList.add('dark-mode');
+            else body.classList.remove('dark-mode');
+            alert('O tema foi alterado em outra aba!');
+        }
+
+        if (event.key === 'contatos') {
+            mostrarTodosDados();
+            alert('Os dados do formulário foram atualizados em outra aba!');
+        }
+    });
+</script>
+
+</body>
+</html>
